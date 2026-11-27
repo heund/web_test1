@@ -56,6 +56,15 @@ function build() {
     fs.rmSync(output, { recursive: true, force: true });
     fs.mkdirSync(output, { recursive: true });
     copyPublicAssets(root, output);
+    const videos = path.join(output, 'videos');
+    const videoSizes = Object.fromEntries(fs.readdirSync(videos, { withFileTypes: true })
+        .filter(file => file.isFile() && /\.mp4$/i.test(file.name))
+        .map(file => [`/videos/${encodeURIComponent(file.name)}`, fs.statSync(path.join(videos, file.name)).size]));
+    fs.writeFileSync(path.join(root, 'functions', 'video-sizes.json'), JSON.stringify(videoSizes) + '\n');
+    const videoRoutes = Object.keys(videoSizes);
+    if (videoRoutes.length) {
+        write('_routes.json', JSON.stringify({ version: 1, include: videoRoutes, exclude: [] }) + '\n');
+    }
     const template = read('index.html');
     const urls = [];
     for (const route of site.routes) {
