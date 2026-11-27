@@ -1,0 +1,5 @@
+/videos/*
+  Access-Control-Allow-Origin: *
+
+/_fragments/*
+  X-Robots-Tag: noindex

@@ -35,18 +35,19 @@ function localise(document, lang) {
 }
 function copyPublicAssets(sourceRoot, outputRoot) {
     // Copy only the site's public asset directories and runtime files, never the repository.
+    const copyRoot = path.toNamespacedPath(sourceRoot);
     for (const directory of ['images', 'videos', 'icons', 'folders', 'translations']) {
         fs.cpSync(path.join(sourceRoot, directory), path.join(outputRoot, directory), {
             recursive: true, mode: fs.constants.COPYFILE_FICLONE,
             filter: source => {
-                const relative = path.relative(sourceRoot, source).split(path.sep).join('/');
+                const relative = path.relative(copyRoot, path.toNamespacedPath(source)).split(path.sep).join('/');
                 return !path.basename(source).startsWith('.') &&
                     !/^folders\/experiments\/[^/]+\.mp4$/i.test(relative);
             }
         });
     }
     for (const file of fs.readdirSync(sourceRoot)) {
-        if (!file.startsWith('.') && (/\.(js|css)$/.test(file) || ['robots.txt', 'rick.txt'].includes(file))) {
+        if (!file.startsWith('.') && (/\.(js|css)$/.test(file) || ['robots.txt', 'rick.txt', '_headers', '_redirects'].includes(file))) {
             fs.copyFileSync(path.join(sourceRoot, file), path.join(outputRoot, file));
         }
     }
@@ -59,7 +60,7 @@ function build() {
     const urls = [];
     for (const route of site.routes) {
         const html = fragment(read(route.source));
-        // Runtime fragments are not public landing pages; noindex is supplied in vercel.json.
+        // Hosting configuration supplies noindex for runtime fragments.
         write(`_fragments/${route.id}.txt`, html);
         for (const lang of ['en', 'kr']) {
             const { document } = parseHTML(template);
