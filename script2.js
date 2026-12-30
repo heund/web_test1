@@ -25,6 +25,11 @@ class TerminalPortfolio {
                 html: null
             },
             
+            'exhibition-munjeon': {
+                breadcrumb: 'exhibitions/munjeon.md',
+                htmlFile: 'exhibitions/munjeon.html',
+                html: null
+            },
             'exhibition-resonance': {
                 breadcrumb: 'exhibitions/resonance-loop.md',
                 htmlFile: 'exhibitions/resonance-loop.html',
@@ -299,6 +304,9 @@ class TerminalPortfolio {
                 const textSectionTop = scrollTop + textSectionRect.top;
                 const textSectionHeight = textSection.offsetHeight;
                 
+                // Text taller than the view must scroll freely to be readable.
+                if (textSectionHeight > contentBody.clientHeight) return;
+                
                 // Calculate if we should snap to the text section
                 const snapThreshold = windowHeight * 2.0; // 200% of viewport height - triggers almost always
                 const textSectionCenter = textSectionTop - (windowHeight - textSectionHeight) / 2;
@@ -321,7 +329,12 @@ class TerminalPortfolio {
                 const textSectionRect = textSection.getBoundingClientRect();
                 const textSectionTop = contentBody.scrollTop + textSectionRect.top;
                 const textSectionHeight = textSection.offsetHeight;
-                const textSectionCenter = textSectionTop - (windowHeight - textSectionHeight) / 2;
+                const tall = textSectionHeight > contentBody.clientHeight;
+                // Land at the start of tall text, and leave a reader who already scrolled alone.
+                if (tall && contentBody.scrollTop > 0) return;
+                const textSectionCenter = tall
+                    ? textSectionTop - contentBody.getBoundingClientRect().top
+                    : textSectionTop - (windowHeight - textSectionHeight) / 2;
                 
                 smoothScrollTo(textSectionCenter, 1800); // Ultra-smooth initial scroll for elegant landing
             }
@@ -416,6 +429,14 @@ class TerminalPortfolio {
         });
     }
     
+    // The Korean tab reuses the sidebar's names, so the two always match.
+    tabLabel(fileId) {
+        const item = document.querySelector(`.sidebar-nav .nav-item[data-file="${fileId}"]`);
+        if (this.currentLang !== 'kr' || !item) return this.content[fileId].breadcrumb;
+        const folder = item.closest('.nav-folder')?.querySelector('.nav-folder-header .nav-label');
+        return (folder ? folder.textContent : '') + item.querySelector('.nav-label').textContent;
+    }
+
     updateRoute(fileId, lang, options, search = '') {
         if (!PortfolioRoutes.byId[fileId]) return;
         const url = PortfolioRoutes.href(fileId, lang) + search;
@@ -457,6 +478,8 @@ class TerminalPortfolio {
         if (options.preserveHero && fileId === 'hero' && this.currentFile === 'hero' &&
             !document.body.classList.contains('static-page') && contentArea.querySelector('#code-architecture-canvas')) {
             this.updateRoute(fileId, lang, options, search);
+            const tab = document.getElementById('breadcrumb');
+            if (tab) tab.textContent = this.tabLabel(fileId);
             if (typeof initCodeArchitecture === 'function') initCodeArchitecture();
             return;
         }
@@ -495,14 +518,14 @@ class TerminalPortfolio {
         if (fileId === 'about') {
             const scrollableContent = contentData.html;
 
-            // Extract text using the SAME method as translate() for data-en/data-kr
+            // Background uses the current language's biography, without the details below it.
             const tempDiv = document.createElement('div');
             tempDiv.innerHTML = scrollableContent;
             
             const textPieces = [];
-            tempDiv.querySelectorAll('[data-en][data-kr]').forEach((element) => {
-                const text = this.currentLang === 'kr' ? element.dataset.kr : element.dataset.en;
-                if (text) textPieces.push(text);
+            const bio = tempDiv.querySelector(this.currentLang === 'kr' ? '.lang-kr' : '.lang-en');
+            bio.querySelectorAll('h1, h2, p').forEach((element) => {
+                if (!element.closest('.about-details')) textPieces.push(element.innerHTML);
             });
             
             // Join all text pieces with spaces for scattered effect
@@ -561,7 +584,7 @@ class TerminalPortfolio {
         }
         
         // Special handling for exhibition pages on mobile - reorder content
-        if (isMobile && fileId.startsWith('exhibition-')) {
+        if (isMobile && fileId.startsWith('exhibition-') && fileId !== 'exhibition-munjeon') {
             const tempDiv = document.createElement('div');
             tempDiv.innerHTML = htmlContent;
             
@@ -750,7 +773,7 @@ class TerminalPortfolio {
         if (!isMobile) {
             const breadcrumb = document.getElementById('breadcrumb');
             if (breadcrumb && contentData.breadcrumb) {
-                breadcrumb.textContent = contentData.breadcrumb;
+                breadcrumb.textContent = this.tabLabel(fileId);
             }
         }
         

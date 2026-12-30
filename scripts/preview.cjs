@@ -7,7 +7,7 @@ const root = path.resolve(__dirname, '../dist');
 const types = { '.html': 'text/html; charset=utf-8', '.txt': 'text/plain; charset=utf-8',
     '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json',
     '.xml': 'application/xml', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg',
-    '.png': 'image/png', '.svg': 'image/svg+xml', '.mp4': 'video/mp4', '.ico': 'image/x-icon' };
+    '.gif': 'image/gif', '.png': 'image/png', '.svg': 'image/svg+xml', '.mp4': 'video/mp4', '.ico': 'image/x-icon' };
 function createServer() {
     return http.createServer((req, res) => {
         let url, pathname;

@@ -128,13 +128,13 @@
                         <!-- File: Intro -->
                         <div class="nav-item active" data-file="hero">
                             <i data-lucide="home" class="nav-icon"></i>
-                            <span class="nav-label">intro</span>
+                            <span class="nav-label" data-en="intro" data-kr="홈">intro</span>
                         </div>
                         
                         <!-- File: About -->
                         <div class="nav-item" data-file="about">
                             <i data-lucide="file-text" class="nav-icon"></i>
-                            <span class="nav-label">about.md</span>
+                            <span class="nav-label" data-en="about.md" data-kr="소개.md">about.md</span>
                         </div>
                         
                         <!-- Folder: Exhibitions -->
@@ -142,24 +142,28 @@
                             <div class="nav-folder-header">
                                 <i data-lucide="chevron-right" class="folder-arrow"></i>
                                 <i data-lucide="folder" class="folder-icon"></i>
-                                <span class="nav-label">exhibitions/</span>
+                                <span class="nav-label" data-en="exhibitions/" data-kr="전시/">exhibitions/</span>
                             </div>
                             <div class="nav-folder-contents">
                                 <div class="nav-item" data-file="exhibitions-overview">
                                     <i data-lucide="file-text" class="nav-icon"></i>
-                                    <span class="nav-label">overview.md</span>
+                                    <span class="nav-label" data-en="overview.md" data-kr="전시 이력.md">overview.md</span>
+                                </div>
+                                <div class="nav-item" data-file="exhibition-munjeon">
+                                    <i data-lucide="image" class="nav-icon"></i>
+                                    <span class="nav-label" data-en="munjeon.md" data-kr="문전.md">munjeon.md</span>
                                 </div>
                                 <div class="nav-item" data-file="exhibition-resonance">
                                     <i data-lucide="image" class="nav-icon"></i>
-                                    <span class="nav-label">resonance-loop.md</span>
+                                    <span class="nav-label" data-en="resonance-loop.md" data-kr="공진회로.md">resonance-loop.md</span>
                                 </div>
                                 <div class="nav-item" data-file="exhibition-rotating">
                                     <i data-lucide="image" class="nav-icon"></i>
-                                    <span class="nav-label">rotating-weights.md</span>
+                                    <span class="nav-label" data-en="rotating-weights.md" data-kr="회전하는 무게.md">rotating-weights.md</span>
                                 </div>
                                 <div class="nav-item" data-file="exhibition-embodied">
                                     <i data-lucide="image" class="nav-icon"></i>
-                                    <span class="nav-label">embodied-algorithms.md</span>
+                                    <span class="nav-label" data-en="embodied-algorithms.md" data-kr="손끝의 알고리즘.md">embodied-algorithms.md</span>
                                 </div>
                                 <div class="nav-item" data-file="exhibition-void">
                                     <i data-lucide="image" class="nav-icon"></i>
@@ -167,7 +171,7 @@
                                 </div>
                                 <div class="nav-item" data-file="exhibition-metal">
                                     <i data-lucide="image" class="nav-icon"></i>
-                                    <span class="nav-label">metal-rave.md</span>
+                                    <span class="nav-label" data-en="metal-rave.md" data-kr="메탈레이브.md">metal-rave.md</span>
                                 </div>
                                 <div class="nav-item" data-file="exhibition-rhythm">
                                     <i data-lucide="image" class="nav-icon"></i>
@@ -185,12 +189,12 @@
                             <div class="nav-folder-header">
                                 <i data-lucide="chevron-right" class="folder-arrow"></i>
                                 <i data-lucide="folder" class="folder-icon"></i>
-                                <span class="nav-label">research/</span>
+                                <span class="nav-label" data-en="research/" data-kr="연구/">research/</span>
                             </div>
                             <div class="nav-folder-contents">
                                 <div class="nav-item" data-file="research-overview">
                                     <i data-lucide="file-text" class="nav-icon"></i>
-                                    <span class="nav-label">overview.md</span>
+                                    <span class="nav-label" data-en="overview.md" data-kr="연구 방향.md">overview.md</span>
                                 </div>
                                 <div class="nav-item" data-file="research-rcs">
                                     <i data-lucide="file-text" class="nav-icon"></i>
@@ -206,7 +210,7 @@
                         <!-- File: Contact -->
                         <div class="nav-item" data-file="contact">
                             <i data-lucide="mail" class="nav-icon"></i>
-                            <span class="nav-label">contact.md</span>
+                            <span class="nav-label" data-en="contact.md" data-kr="연락처.md">contact.md</span>
                         </div>
                     </div>
                 </nav>
@@ -475,7 +479,8 @@ The user should be aware of the algorithm's tendency to curate a relatively narr
     <script src="easter-eggs.js"></script>
     <!-- Main Script -->
     <script src="site-routes.js"></script>
-    <script src="script2.js?v=32"></script>
+    <script defer src="munjeon-flow.js"></script>
+    <script src="script2.js?v=34"></script>
     <script src="video-player.js"></script>
     <script>
         // Lightbox state
@@ -589,9 +594,13 @@ The user should be aware of the algorithm's tendency to curate a relatively narr
                         // Not from a carousel, get all non-carousel images
                         const imageElements = Array.from(container.querySelectorAll('.image-item img, .cv-flyer, .grid-image'));
                         
-                        imageElements.forEach(img => {
+                        imageElements.filter(img => img.getClientRects().length > 0).forEach(img => {
                             allImages.push(img);
-                            captions.push(img.alt || '');
+                            const work = img.closest('.munjeon-gallery figure')?.querySelector('figcaption');
+                            const label = work?.querySelector('strong');
+                            const year = work?.querySelector('time');
+                            const materials = work?.querySelector('span');
+                            captions.push(label && year && materials ? label.textContent + ', ' + year.textContent + '. ' + materials.textContent : img.alt || '');
                         });
                     }
                 }

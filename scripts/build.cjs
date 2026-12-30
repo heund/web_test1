@@ -82,7 +82,11 @@ function build() {
             document.querySelectorAll('#content video').forEach(video => video.setAttribute('controls', ''));
             site.metadata(document, route.id, lang);
             const breadcrumb = document.querySelector('#breadcrumb');
-            if (breadcrumb) breadcrumb.textContent = route.path === '/' ? 'intro' : route.path.slice(1);
+            const item = document.querySelector(`.sidebar-nav .nav-item[data-file="${route.id}"]`);
+            if (breadcrumb && lang === 'kr' && item) {
+                const folder = item.closest('.nav-folder')?.querySelector('.nav-folder-header .nav-label');
+                breadcrumb.textContent = (folder?.textContent || '') + item.querySelector('.nav-label').textContent;
+            } else if (breadcrumb) breadcrumb.textContent = route.path === '/' ? 'intro' : route.path.slice(1);
             const pathname = site.href(route.id, lang);
             write(pathname === '/' ? 'index.html' : pathname.slice(1) + '.html', document.toString());
             urls.push(site.origin + pathname);

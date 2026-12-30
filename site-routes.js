@@ -7,20 +7,20 @@
     const routes = [
         ['hero', '/', 'content/intro.html',
             'Hee-Eun Kim | Systems Artist & Researcher', '김희은 | 시스템 아티스트 · 연구자',
-            'Hee-Eun Kim works with data, sound and interaction. Explore exhibitions, data sonification research, BDSS, RCS and her forthcoming ISEA 2026 paper.',
-            '데이터, 소리, 상호작용을 다루는 김희은의 포트폴리오. 전시 이력, 데이터 소니피케이션 연구, BDSS, RCS와 ISEA 2026 게재 예정 논문을 소개합니다.'],
+            'Hee-Eun Kim works with data, sound and interaction. Explore exhibitions, data sonification research, BDSS, RCS and her ISEA 2026 paper.',
+            '데이터, 소리, 상호작용을 다루는 김희은의 포트폴리오. 전시 이력, 데이터 소니피케이션 연구, BDSS, RCS와 ISEA 2026 논문을 소개합니다.'],
         ['about', '/about', 'content/about.html',
             'About Hee-Eun Kim | Systems Artist & Researcher', '김희은 소개 | 시스템 아티스트 · 연구자',
-            'Hee-Eun Kim builds systems for knowing and relating through data, sound and interaction, with outcomes shaped by audience participation.',
-            '김희은은 데이터, 소리, 상호작용을 통해 다르게 알고 관계 맺는 방법을 만듭니다. 관객의 참여로 변화하는 시스템과 작업 방법론을 소개합니다.'],
+            'Hee-Eun Kim is a systems artist and independent researcher. She creates artistic media systems whose logic comes from knowledge embedded in lived culture. These take the form of an interconnected series of interactive works and installations.',
+            '김희은은 동양철학의 관계론과 사이버네틱스를 바탕으로 활동하는 시스템 아티스트이자 독립 연구자이다. 그는 사람과 기술, 환경이 서로 영향을 주고받으며 변화하는 시스템을 설계하고, 이를 인터랙티브 설치와 소프트웨어로 구현한다.'],
         ['exhibitions-overview', '/exhibitions/overview', 'exhibitions/exhibitions-overview.html',
             'Exhibitions & Performances | Hee-Eun Kim', '전시 및 퍼포먼스 | 김희은',
-            'Exhibitions and performances by Hee-Eun Kim, including Munjeon: The Doorway at Jeju Biennale 2026 and sound and interactive installations from 2024–2025.',
-            '제주비엔날레 2026의 《문전(門前)》과 2024–2025년 데이터 기반 사운드 및 인터랙티브 설치 작업을 포함한 김희은의 전시·퍼포먼스 이력입니다.'],
+            'Exhibitions and performances by Hee-Eun Kim, including Munjeon: The Doorway at the 5th Jeju Biennale (2026) and sound and interactive installations from 2024–2025.',
+            '제5회 제주비엔날레의 《문전(門前)》과 2024–2025년 데이터 기반 사운드 및 인터랙티브 설치 작업을 포함한 김희은의 전시·퍼포먼스 이력입니다.'],
         ['research-overview', '/research/overview', 'research/research-overview.html',
             'Research & ISEA 2026: Data Sonification | Hee-Eun Kim', '데이터 소니피케이션 연구 · ISEA 2026 | 김희은',
-            'Research questions and methodologies in data sonification and relational systems, including BDSS, RCS and Hee-Eun Kim’s forthcoming ISEA 2026 paper.',
-            '데이터 소니피케이션과 관계적 시스템에 대한 김희은의 연구 질문과 방법론. BDSS, RCS 및 ISEA 2026 게재 예정 논문을 소개합니다.'],
+            'Research questions and methodologies in data sonification and relational systems, including BDSS, RCS and Hee-Eun Kim’s ISEA 2026 paper.',
+            '데이터 소니피케이션과 관계적 시스템에 대한 김희은의 연구 질문과 방법론. BDSS, RCS 및 ISEA 2026 논문을 소개합니다.'],
         ['research-bdss', '/research/bdss', 'research/research-bdss.html',
             'Behaviour-Driven Systemic Sonification (BDSS) | Hee-Eun Kim', '행동 기반 시스템 소니피케이션 (BDSS) | 김희은',
             'Behaviour-Driven Systemic Sonification (BDSS): a methodology modelling data as interacting agents whose negotiation and relational behaviour produce sound.',
@@ -29,6 +29,10 @@
             'Relational Cognitive System (RCS) | Hee-Eun Kim', '관계적 인지 시스템 (RCS) | 김희은',
             'The Relational Cognitive System (RCS) framework: relational emergence, negotiation-based coherence, recursive feedback and temporal narrativity.',
             '관계적 인지 시스템(RCS)의 이론적 배경과 핵심 원리: 관계적 발현, 협상을 통한 일관성, 재귀적 피드백, 시간적 서사성을 소개합니다.'],
+        ['exhibition-munjeon', '/exhibitions/munjeon', 'exhibitions/munjeon.html',
+            'Munjeon: The Doorway (2026) | Hee-Eun Kim', '문전(門前) (2026) | 김희은',
+            'At the 5th Jeju Biennale (2026), Hee-Eun Kim connects 14 sites across Jeju to Gallery Remicon through a mobile work and a suspended choga installation.',
+            '2026년 제5회 제주비엔날레에서 제주 14곳과 갤러리 레미콘을 웹앱과 초가 설치로 잇는 김희은의 《문전(門前)》을 소개합니다.'],
         ['exhibition-resonance', '/exhibitions/resonance-loop', 'exhibitions/resonance-loop.html',
             'Resonance Loop (2025) | Hee-Eun Kim', '공진회로 (2025) | 김희은',
             'Resonance Loop, an interactive sound installation by Hee-Eun Kim, exhibited in Sound Diaries: Memory Space in Seoul in 2025.',
@@ -68,7 +72,8 @@
     // Use existing authored media; research and general pages retain the shared fallback.
     const sharedImage = { path: '/images/embodied/app1.jpg', width: 1400, height: 788 };
     const images = {
-        'exhibitions-overview': { path: '/images/jeju-biennale-2026-poster.jpg', width: 1000, height: 1368 },
+        'exhibitions-overview': { path: '/images/munjeon/0378.jpg', width: 1620, height: 1080 },
+        'exhibition-munjeon': { path: '/images/munjeon/0378.jpg', width: 1620, height: 1080 },
         'exhibition-resonance': { path: '/images/resonance_loop/resonance_main.jpg', width: 1920, height: 802 },
         'exhibition-rotating': { path: '/images/rotating/image1.jpg', width: 1179, height: 745 },
         'exhibition-embodied': { path: '/images/embodied/algo1.jpg', width: 3797, height: 3024 },
@@ -146,7 +151,7 @@
             author: { '@id': person['@id'] }
         };
         if (id === 'about') page.mainEntity = { '@id': person['@id'] };
-        // No publication date, DOI or event dates are inferred from forthcoming research.
+        // No publication date, DOI or event dates are inferred for research papers.
         const graph = { '@context': 'https://schema.org', '@graph': [person, {
             '@type': 'WebSite', '@id': origin + '/#website', url: origin + '/',
             name: 'Hee-Eun Kim', inLanguage: ['en', 'ko'], publisher: { '@id': person['@id'] }

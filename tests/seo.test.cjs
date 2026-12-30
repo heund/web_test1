@@ -55,9 +55,75 @@ for (const route of site.routes) for (const lang of ['en', 'kr']) {
         assert.ok(graph.some(item => item.url === site.origin + pathname));
         assert.ok(graph.some(item => item['@id'] === site.origin + '/#person' && item.sameAs.length === 2));
         assert.ok(!graph.some(item => item.datePublished || item.doi), 'No invented publication details');
+        if (route.id === 'exhibition-munjeon') {
+            const gallery = [...content.querySelectorAll('.image-grid img')];
+            assert.deepEqual(gallery.map(img => path.basename(img.getAttribute('src'))),
+                ['0384.jpg', '0389.jpg', '0388.jpg', '0378.jpg', '0390.jpg', '0391.jpg',
+                    'seocheon-language.png', 'seocheon-home.png', 'seocheon-camera.png', 'seocheon.gif']);
+            for (const img of gallery) assert.ok(fs.existsSync(path.join(root, img.getAttribute('src'))));
+            const labels = content.querySelectorAll('.munjeon-gallery figcaption');
+            assert.equal(labels.length, 7);
+            for (const label of labels) {
+                assert.match(label.textContent, /2026/);
+                assert.ok(label.querySelector('span').textContent.trim());
+            }
+            assert.equal(content.querySelectorAll('.munjeon-gallery dd').length, 2);
+            assert.equal(content.querySelectorAll('.munjeon-screens img').length, 4);
+            const slides = content.querySelectorAll('munjeon-pages > .mj-page');
+            assert.equal(slides.length, 5);
+            // Like the other exhibitions: photographs, then text with dots for the sections.
+            assert.ok(content.querySelector('.mobile-exhibition-header + .munjeon-gallery + munjeon-pages'));
+            assert.equal(content.querySelectorAll('munjeon-pages .desktop-resonance-dot').length, 5);
+            assert.deepEqual([...slides].map(slide => slide.querySelectorAll('.exhibition-text').length), [1, 0, 1, 1, 0]);
+            assert.ok(slides[4].querySelector('.mj-talk-play[href*="7Ql4SkzsZB4"][data-embed] + .munjeon-source a'));
+            assert.equal(content.querySelectorAll('.exhibition-text + .munjeon-source a').length, 3);
+            assert.match(slides[0].querySelector('.munjeon-source a').getAttribute('href'), /jejubiennale\.org/);
+            ['munjeon-map', '.mj-placements', 'munjeon-flow'].forEach((selector, i) =>
+                assert.ok(slides[i + 1].querySelector(selector)));
+            assert.equal(content.querySelectorAll('munjeon-map [data-qr][aria-pressed="true"]').length, 0);
+            const map = content.querySelector('munjeon-map');
+            const pins = [...map.querySelectorAll('.mj-plot button')];
+            const entries = [...map.querySelectorAll('.mj-key button')];
+            assert.equal(pins.length, 14);
+            assert.equal(entries.length, 14);
+            assert.equal(map.querySelectorAll('.mj-views button').length, 2);
+            assert.equal(map.querySelector('.mj-hq').parentElement.getAttribute('data-qr'), '10');
+            assert.ok(map.querySelector('.mj-base').getAttribute('src').endsWith('/map/jeju.svg'));
+            const groups = [0, 0, 0, 0, 1, 1, 1, 2, 2, 3, 3, 3, 3, 3];
+            pins.forEach((pin, i) => {
+                for (const item of [pin, entries[i]]) {
+                    assert.equal(item.getAttribute('data-qr'), String(i + 1));
+                    assert.equal(item.getAttribute('data-group'), String(groups[i]));
+                }
+                assert.equal(pin.getAttribute('title'), entries[i].lastElementChild.textContent);
+            });
+            for (const img of map.querySelectorAll('img')) assert.ok(fs.existsSync(path.join(root, img.getAttribute('src'))));
+            const placements = content.querySelectorAll('.mj-placements img');
+            assert.deepEqual([...placements].map(img => path.basename(img.getAttribute('src'))),
+                ['placement-jeju-museum.jpg', 'placement-art-space-iaa.jpg']);
+            for (const img of placements) assert.ok(fs.existsSync(path.join(root, img.getAttribute('src'))));
+            const flow = content.querySelector('munjeon-flow');
+            assert.equal(flow.querySelectorAll('[data-place]').length, 10);
+            const sites = [...flow.querySelectorAll('[data-story]')];
+            assert.equal(flow.querySelector('.mf-place span').textContent, sites[0].getAttribute('data-story'));
+            for (const site of sites) {
+                const story = site.getAttribute('data-story');
+                assert.match(story, lang === 'kr' ? /[\uac00-\ud7a3]/ : /^[A-Za-z ]+$/);
+                assert.ok(site.getAttribute('title').endsWith(story));
+            }
+            assert.equal(flow.querySelectorAll('.mf-wind > b').length, 1);
+            assert.deepEqual([...flow.querySelectorAll('.mf-wind video')].map(el => path.basename(el.getAttribute('src'))),
+                ['munjeon-display-weather.mp4', 'munjeon-choga.mp4']);
+            for (const video of flow.querySelectorAll('video')) {
+                for (const attr of ['src', 'poster']) assert.ok(fs.existsSync(path.join(root, video.getAttribute(attr))));
+            }
+            assert.match(content.textContent, lang === 'kr' ? /초가/ : /choga/i);
+        }
         if (route.id === 'research-overview') {
             assert.match(content.textContent, /Designing Data Sonification with Epistemic Awareness: A Case Study of Audience Encounters/);
-            assert.match(content.textContent, lang === 'kr' ? /발표 예정/ : /forthcoming/i);
+            assert.match(content.textContent, lang === 'kr' ? /2026년 11월 발표\./ : /Presented November 2026\./);
+            assert.doesNotMatch(document.toString(), /예정|forthcoming/i);
+            assert.ok(content.querySelector('a[href="https://zuscholars.zu.ac.ae/isea2026/57"]'));
         }
     });
 }
@@ -66,7 +132,7 @@ test('sitemap contains exactly the canonical pages, with no fabricated lastmod',
     const sitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
     const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(match => match[1]);
     assert.deepEqual(new Set(urls), new Set([...emitted].map(url => site.origin + url)));
-    assert.equal(urls.length, 28);
+    assert.equal(urls.length, emitted.size);
     assert.ok(!sitemap.includes('<lastmod>'));
 });
 
