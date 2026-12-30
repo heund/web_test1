@@ -31,8 +31,8 @@
             '관계적 인지 시스템(RCS)의 이론적 배경과 핵심 원리: 관계적 발현, 협상을 통한 일관성, 재귀적 피드백, 시간적 서사성을 소개합니다.'],
         ['exhibition-munjeon', '/exhibitions/munjeon', 'exhibitions/munjeon.html',
             'Munjeon: The Doorway (2026) | Hee-Eun Kim', '문전(門前) (2026) | 김희은',
-            'At the 5th Jeju Biennale (2026), Hee-Eun Kim connects 14 sites across Jeju to Gallery Remicon through a mobile work and a suspended choga installation.',
-            '2026년 제5회 제주비엔날레에서 제주 14곳과 갤러리 레미콘을 웹앱과 초가 설치로 잇는 김희은의 《문전(門前)》을 소개합니다.'],
+            'Munjeon: The Doorway (門前) is a distributed media system that links Gallery Remicon with sites across Jeju’s old town. 5th Jeju Biennale, 2026.',
+            '〈문전〉은 갤러리 레미콘과 제주 원도심의 여러 장소를 잇는 분산형 미디어 시스템이다. 제5회 제주비엔날레, 2026.'],
         ['exhibition-resonance', '/exhibitions/resonance-loop', 'exhibitions/resonance-loop.html',
             'Resonance Loop (2025) | Hee-Eun Kim', '공진회로 (2025) | 김희은',
             'Resonance Loop, an interactive sound installation by Hee-Eun Kim, exhibited in Sound Diaries: Memory Space in Seoul in 2025.',
@@ -141,7 +141,7 @@
         const person = {
             '@type': 'Person', '@id': origin + '/#person', name: 'Hee-Eun Kim',
             alternateName: ['김희은', 'heund'], url: origin + '/about',
-            jobTitle: 'Systems Artist & Researcher',
+            jobTitle: ['Systems Artist', 'Independent Researcher'],
             sameAs: ['https://www.instagram.com/h.eund/', 'https://www.youtube.com/@heund']
         };
         const page = {
@@ -151,11 +151,20 @@
             author: { '@id': person['@id'] }
         };
         if (id === 'about') page.mainEntity = { '@id': person['@id'] };
-        // No publication date, DOI or event dates are inferred for research papers.
         const graph = { '@context': 'https://schema.org', '@graph': [person, {
             '@type': 'WebSite', '@id': origin + '/#website', url: origin + '/',
             name: 'Hee-Eun Kim', inLanguage: ['en', 'ko'], publisher: { '@id': person['@id'] }
         }, page] };
+        if (id === 'research-overview') {
+            const paper = 'https://zuscholars.zu.ac.ae/isea2026/57';
+            page.mentions = { '@id': paper };
+            graph['@graph'].push({
+                '@type': 'ScholarlyArticle', '@id': paper, url: paper, inLanguage: 'en',
+                headline: 'Designing Data Sonification with Epistemic Awareness: A Case Study of Audience Encounters',
+                author: { '@id': person['@id'] }, datePublished: '2026',
+                isPartOf: { '@type': 'PublicationVolume', name: 'ISEA 2026 Proceedings' }
+            });
+        }
         document.querySelector('script[type="application/ld+json"]').textContent = JSON.stringify(graph).replace(/</g, '\\u003c');
         document.querySelectorAll('.lang-btn').forEach(link => {
             link.setAttribute('href', href(id, link.dataset.lang));

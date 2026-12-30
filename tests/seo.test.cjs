@@ -54,7 +54,10 @@ for (const route of site.routes) for (const lang of ['en', 'kr']) {
         const graph = JSON.parse(document.querySelector('script[type="application/ld+json"]').textContent)['@graph'];
         assert.ok(graph.some(item => item.url === site.origin + pathname));
         assert.ok(graph.some(item => item['@id'] === site.origin + '/#person' && item.sameAs.length === 2));
-        assert.ok(!graph.some(item => item.datePublished || item.doi), 'No invented publication details');
+        // Only the paper's published record may carry publication details.
+        const published = graph.filter(item => item.datePublished || item.doi);
+        assert.deepEqual(published.map(item => [item['@type'], item.url, item.datePublished]), route.id === 'research-overview'
+            ? [['ScholarlyArticle', 'https://zuscholars.zu.ac.ae/isea2026/57', '2026']] : []);
         if (route.id === 'exhibition-munjeon') {
             const gallery = [...content.querySelectorAll('.image-grid img')];
             assert.deepEqual(gallery.map(img => path.basename(img.getAttribute('src'))),
