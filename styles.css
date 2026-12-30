@@ -5179,12 +5179,17 @@ html:lang(ko) body .mobile-content-container .mobile-about-text-section .lang-kr
 /* OLD MOBILE CAROUSEL DOT RULES REMOVED */
 
 /* Munjeon exhibition diagram */
+munjeon-pages {
+    --font-mono: 'IBM Plex Mono', 'Noto Sans KR', monospace;
+    --mj-title: 24px/1.3 Georgia, 'Noto Serif KR', Batang, serif;
+    --mj-title-ink: #443a31;
+}
 munjeon-pages .mj-page,
 munjeon-pages .mj-placements > header,
 munjeon-pages munjeon-flow { scroll-margin-top: 24px; }
 munjeon-pages .mj-page + .mj-page { margin-top: 40px; }
 .mj-placements .munjeon-text { grid-column: 1 / -1; margin-bottom: 12px; }
-.mj-talk header { margin-bottom: 18px; font: 23px/1.25 Georgia, serif; }
+.mj-talk header { margin-bottom: 22px; font: var(--mj-title); color: var(--mj-title-ink); }
 .mj-talk-play { position: relative; display: block; overflow: hidden; border-radius: 8px; }
 .mj-talk-play img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
 .mj-talk-play span { position: absolute; left: 50%; top: 50%; display: grid; place-items: center; width: clamp(44px, 10%, 72px); aspect-ratio: 1; border-radius: 50%; background: #1c1c1acc; color: #fff; transform: translate(-50%, -50%); transition: transform .2s; }
@@ -5242,7 +5247,9 @@ munjeon-flow header {
     margin-bottom: 24px;
     text-align: left;
 }
-munjeon-flow header strong { font: 23px/1.2 Georgia, serif; }
+.mj-page munjeon-flow header strong { font: var(--mj-title) !important; color: var(--mj-title-ink) !important; }
+munjeon-flow header button { flex: none; margin-left: 8px; white-space: nowrap; }
+.mj-page munjeon-flow:lang(ko) header strong { word-break: keep-all !important; letter-spacing: -.04em !important; }
 munjeon-flow button {
     cursor: pointer;
     color: inherit;
@@ -5334,7 +5341,6 @@ munjeon-flow button:hover { border-color: currentColor; }
     .mf-room { grid-column: 1/-1; padding-top: 20px; }
     .mf-island { width: 80%; }
     .mf-place { padding: 0; }
-    munjeon-flow header strong { font-size: 19px; }
 }
 
 /* Munjeon: use the app's native 990.8 by 1524.62 map artboard and pin tips. */
@@ -5353,7 +5359,7 @@ munjeon-map {
     text-align: left;
     container-type: inline-size;
 }
-munjeon-map header { grid-column: 1 / -1; margin-bottom: 22px; font: 24px/1.3 var(--map-serif); }
+munjeon-map header { grid-column: 1 / -1; margin-bottom: 22px; font: var(--mj-title); }
 munjeon-map button { border: 0; cursor: pointer; font: inherit; padding: 0; color: inherit; background: none; }
 munjeon-map button:focus-visible { outline: 2px solid var(--map-walnut); outline-offset: 2px; }
 .mj-atlas {
@@ -5496,7 +5502,7 @@ munjeon-map footer a { color: inherit; }
     margin: 32px auto;
     text-align: left;
 }
-.mj-placements header { grid-column: 1 / -1; font: 23px/1.25 Georgia, serif; }
+.mj-placements header { grid-column: 1 / -1; font: var(--mj-title); color: var(--mj-title-ink); }
 .mj-placements figure { min-width: 0; margin: 0; }
 .mj-placements button { display: block; width: 100%; border: none; background: none; padding: 0; }
 .mj-placements .grid-image { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
