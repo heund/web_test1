@@ -1857,6 +1857,8 @@ body:fullscreen .main-content {
 }
 
 /* Hangul has no glyphs in the mono face; without this it falls to a system bitmap font. */
+.mobile-title,
+.nav-header,
 .nav-label,
 .content-breadcrumb { font-family: 'IBM Plex Mono', 'Noto Sans KR', monospace !important; }
 
