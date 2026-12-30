@@ -574,6 +574,8 @@ body:fullscreen .main-content {
         padding-bottom: env(safe-area-inset-bottom);
         padding-left: env(safe-area-inset-left);
         padding-right: env(safe-area-inset-right);
+        /* iOS Safari counts the area behind its toolbar in 100vh; dvh is the visible part */
+        height: 100dvh;
         overflow: hidden !important;
         background: #FFFFFF !important;
     }
@@ -587,6 +589,8 @@ body:fullscreen .main-content {
         margin: 0 !important;
         width: 100vw !important;
         height: 100vh !important;
+        height: 100dvh !important;
+        min-height: 0 !important;
         overflow: hidden !important;
     }
     
@@ -596,6 +600,7 @@ body:fullscreen .main-content {
         flex-direction: column !important;
         width: 100vw !important;
         height: 100vh !important;
+        height: 100dvh !important;
         margin: 0 !important;
         padding: 0 !important;
         border: none !important;
@@ -1395,6 +1400,7 @@ body:fullscreen .main-content {
         align-items: center !important;
         justify-content: center !important;
         min-height: calc(100vh - 40px - 40px) !important;
+        min-height: calc(100dvh - 40px - 40px) !important;
     }
     
     .terminal-output-style {
@@ -1426,6 +1432,7 @@ body:fullscreen .main-content {
     .folder-window {
         width: 100%;
         height: 100vh;
+        height: 100dvh;
         border-radius: 0;
         top: 0;
         left: 0;
@@ -1457,6 +1464,7 @@ body:fullscreen .main-content {
     .video-viewer-window {
         width: 100%;
         height: 100vh;
+        height: 100dvh;
         border-radius: 0;
         top: 0;
         left: 0;
@@ -4197,6 +4205,7 @@ ol.exhibition-list {
         box-sizing: border-box;
         overflow-y: auto;
         max-height: 90vh;
+        max-height: 90dvh;
         /* Hide scrollbar but keep scrolling functionality */
         scrollbar-width: none; /* Firefox */
         -ms-overflow-style: none; /* IE and Edge */
@@ -4290,6 +4299,7 @@ ol.exhibition-list {
         box-sizing: border-box;
         overflow-y: auto;
         max-height: 90vh;
+        max-height: 90dvh;
         scrollbar-width: none;
         -ms-overflow-style: none;
     }
@@ -5177,6 +5187,13 @@ html:lang(ko) body .mobile-content-container .mobile-about-text-section .lang-kr
     }
 
 /* OLD MOBILE CAROUSEL DOT RULES REMOVED */
+
+/* Older iOS without dvh: keep the last lines clear of Safari's toolbar */
+@supports not (height: 100dvh) {
+    @media (max-width: 1024px) {
+        .mobile-content-container { padding-bottom: calc(190px + env(safe-area-inset-bottom)) !important; }
+    }
+}
 
 /* Munjeon exhibition diagram */
 munjeon-pages {
