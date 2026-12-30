@@ -149,6 +149,8 @@ customElements.define('munjeon-map', MunjeonMap);
 class MunjeonPages extends HTMLElement {
     connectedCallback() {
         const pages = [...this.querySelectorAll('.mj-page')];
+        // On mobile some texts sit above their section's title, so aim for the title itself.
+        const starts = pages.map(page => page.querySelector('.mj-placements > header, munjeon-flow') || page);
         const dots = [...this.querySelectorAll('.desktop-resonance-dot')];
         const mark = index => dots.forEach((dot, i) => {
             dot.classList.toggle('active', i === index);
@@ -160,7 +162,7 @@ class MunjeonPages extends HTMLElement {
             dot.onclick = () => {
                 lockedUntil = Date.now() + 400;
                 mark(index);
-                pages[index].scrollIntoView({ behavior: 'smooth', block: 'start' });
+                starts[index].scrollIntoView({ behavior: 'smooth', block: 'start' });
             };
         });
         // YouTube loads only once the artist's own thumbnail is clicked.
@@ -188,7 +190,7 @@ class MunjeonPages extends HTMLElement {
             const bottom = Math.min(innerHeight, view?.bottom ?? innerHeight);
             const line = top + (bottom - top) * 0.3;
             let current = 0;
-            pages.forEach((page, i) => { if (page.getBoundingClientRect().top <= line) current = i; });
+            starts.forEach((start, i) => { if (start.getBoundingClientRect().top <= line) current = i; });
             if (this.getBoundingClientRect().bottom <= bottom + 2) current = pages.length - 1;
             mark(current);
         };

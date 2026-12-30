@@ -5179,7 +5179,9 @@ html:lang(ko) body .mobile-content-container .mobile-about-text-section .lang-kr
 /* OLD MOBILE CAROUSEL DOT RULES REMOVED */
 
 /* Munjeon exhibition diagram */
-munjeon-pages .mj-page { scroll-margin-top: 24px; }
+munjeon-pages .mj-page,
+munjeon-pages .mj-placements > header,
+munjeon-pages munjeon-flow { scroll-margin-top: 24px; }
 munjeon-pages .mj-page + .mj-page { margin-top: 40px; }
 .mj-placements .munjeon-text { grid-column: 1 / -1; margin-bottom: 12px; }
 .mj-talk header { margin-bottom: 18px; font: 23px/1.25 Georgia, serif; }
@@ -5210,7 +5212,13 @@ munjeon-pages:lang(ko) .exhibition-text { word-break: keep-all !important; }
 @media (max-width: 1024px) {
     munjeon-pages:defined { display: flex; flex-direction: column; gap: 0; margin: 24px 0; }
     munjeon-pages:defined .mj-indicator { display: block; order: -1; position: sticky; top: 0; z-index: 5; padding: 14px 0; background: #fff; }
-    munjeon-pages .mj-page { scroll-margin-top: 60px; }
+    munjeon-pages .mj-page,
+    munjeon-pages .mj-placements > header,
+    munjeon-pages munjeon-flow { scroll-margin-top: 60px; }
+    /* Mobile reads map, site text, QR title and photos, artist text, then the flow. */
+    munjeon-pages .mj-page:has(> munjeon-flow) { display: flex; flex-direction: column; }
+    .mj-page > munjeon-flow + .munjeon-text { order: -1; margin-bottom: 40px; }
+    .mj-placements .munjeon-text { order: -1; margin-bottom: 28px; }
     .mj-indicator .mobile-embodied-dots { position: static; transform: none; flex-direction: row; }
     .mj-indicator .mobile-embodied-dot.active { transform: none; }
     munjeon-pages .mobile-exhibition-description { margin-top: 0; padding: 0 6px; }
