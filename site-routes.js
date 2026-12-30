@@ -70,7 +70,7 @@
         kr: { title: koTitle, description: koDescription }
     }));
     // Use existing authored media; research and general pages retain the shared fallback.
-    const sharedImage = { path: '/images/embodied/app1.jpg', width: 1400, height: 788 };
+    const sharedImage = { path: '/images/munjeon/0378.jpg', width: 1620, height: 1080 };
     const images = {
         'exhibitions-overview': { path: '/images/munjeon/0378.jpg', width: 1620, height: 1080 },
         'exhibition-munjeon': { path: '/images/munjeon/0378.jpg', width: 1620, height: 1080 },
